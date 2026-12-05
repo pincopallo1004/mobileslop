@@ -37,6 +37,8 @@ jobs:
           rm godot.zip templates.tpz SHA512-SUMS.txt
           godot --version
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Configure Android SDK and debug signing
         run: |
           set -euxo pipefail
