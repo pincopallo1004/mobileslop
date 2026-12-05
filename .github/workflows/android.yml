@@ -50,6 +50,7 @@ jobs:
       - name: Import and export original game
         run: |
           set -euxo pipefail
+          sed -i '/^\[rendering\]$/a textures/vram_compression/import_etc2_astc=true' project.godot
           godot --headless --editor --path . --import
           mkdir -p export/android
           godot --headless --path . --export-debug Android export/android/LaneRush_V1.0.apk
